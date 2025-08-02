@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:educontrol/features/asistencia/presentation/pages/asistenciados.dart';
 
+import '../../../grupo/presentation/pages/ver_qr_grupo.dart';
+
 class SubjectCard extends StatelessWidget {
   final String title;
   final String code;
+  final String qrGrupo;
   final Color color;
   final String iconUrl;
 
@@ -11,6 +14,7 @@ class SubjectCard extends StatelessWidget {
     super.key,
     required this.title,
     required this.code,
+    required this.qrGrupo,
     required this.color,
     required this.iconUrl,
   });
@@ -42,7 +46,14 @@ class SubjectCard extends StatelessWidget {
                 Row(
                   children: [
                     ElevatedButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => VerQRGrupoScreen(qrGrupo: qrGrupo),
+                          ),
+                        );
+                      },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF00FFAA),
                         foregroundColor: Colors.black,

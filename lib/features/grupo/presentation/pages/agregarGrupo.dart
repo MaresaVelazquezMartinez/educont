@@ -21,13 +21,14 @@ class _NuevoGrupoScreenState extends State<NuevoGrupoScreen> {
     final grupoN= grupoController.text.trim();
 
     if (nombre.isEmpty || grupoN.isEmpty) return;
-
+    final qrGrupo = "${nombre.toLowerCase()}${grupoN.toLowerCase()}";
     setState(() => isLoading = true);
 
     final grupo = GrupoModel(
       nombre: nombre,
       grupo: grupoN,
       idDocente: widget.idDocente,
+      qrGrupo: qrGrupo,
     );
 
     try {
