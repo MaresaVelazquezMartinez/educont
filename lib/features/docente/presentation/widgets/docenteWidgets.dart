@@ -6,7 +6,7 @@ import '../../../grupo/presentation/pages/ver_qr_grupo.dart';
 class SubjectCard extends StatelessWidget {
   final String title;
   final String code;
-  final String qrGrupo;
+
   final Color color;
   final String iconUrl;
 
@@ -14,7 +14,7 @@ class SubjectCard extends StatelessWidget {
     super.key,
     required this.title,
     required this.code,
-    required this.qrGrupo,
+
     required this.color,
     required this.iconUrl,
   });
@@ -50,7 +50,7 @@ class SubjectCard extends StatelessWidget {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (_) => VerQRGrupoScreen(qrGrupo: qrGrupo),
+                            builder: (_) => VerQRGrupoScreen(idGrupo: int.parse(code)),
                           ),
                         );
                       },

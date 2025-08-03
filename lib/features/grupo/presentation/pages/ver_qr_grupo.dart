@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 class VerQRGrupoScreen extends StatelessWidget {
-  final String qrGrupo;
+  final int idGrupo;
 
-  const VerQRGrupoScreen({super.key, required this.qrGrupo});
+  const VerQRGrupoScreen({super.key, required this.idGrupo});
 
   @override
   Widget build(BuildContext context) {
@@ -11,20 +11,20 @@ class VerQRGrupoScreen extends StatelessWidget {
       backgroundColor: const Color(0xFF0A0A2A),
       appBar: AppBar(
         title: const Text('Código QR del Grupo'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.lightBlue,
       ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             QrImageView(
-              data: qrGrupo,
+              data: idGrupo.toString(),
               version: QrVersions.auto,
               size: 200.0,
             ),
             const SizedBox(height: 20),
             Text(
-              'QR: $qrGrupo',
+              'ID del grupo: $idGrupo',
               style: const TextStyle(color: Colors.white),
             ),
           ],

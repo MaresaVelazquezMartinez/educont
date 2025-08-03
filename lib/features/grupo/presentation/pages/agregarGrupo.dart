@@ -18,22 +18,36 @@ class _NuevoGrupoScreenState extends State<NuevoGrupoScreen> {
 
   Future<void> agregarGrupo() async {
     final nombre = claseController.text.trim();
-    final grupoN= grupoController.text.trim();
+    final grupoN = grupoController.text.trim();
 
     if (nombre.isEmpty || grupoN.isEmpty) return;
-    final qrGrupo = "${nombre.toLowerCase()}${grupoN.toLowerCase()}";
+
     setState(() => isLoading = true);
 
     final grupo = GrupoModel(
       nombre: nombre,
       grupo: grupoN,
       idDocente: widget.idDocente,
-      qrGrupo: qrGrupo,
+       // se actualiza después
     );
 
     try {
-      await appBD.client.from('grupo').insert(grupo.toMap());
-      Navigator.pop(context, grupo);
+      // Paso 1: Insertar grupo sin qrGrupo
+      final inserted = await appBD.client
+          .from('grupo')
+          .insert(grupo.toMap(), defaultToNull: true)
+          .select()
+          .single();
+
+      final idGrupo = inserted['id_grupo'];
+
+      // Paso 2: Actualizar qrGrupo con el ID
+      await appBD.client
+          .from('grupo')
+          .update({'qr_grupo': idGrupo.toString()})
+          .eq('id_grupo', idGrupo);
+
+      Navigator.pop(context, inserted);
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Error al agregar grupo: $e')),
@@ -42,6 +56,7 @@ class _NuevoGrupoScreenState extends State<NuevoGrupoScreen> {
       setState(() => isLoading = false);
     }
   }
+
 
   @override
   Widget build(BuildContext context) {

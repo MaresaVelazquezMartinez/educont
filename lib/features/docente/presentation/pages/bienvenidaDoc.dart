@@ -131,7 +131,7 @@ class _WelcomePageState extends State<WelcomePage> {
                                   padding: const EdgeInsets.only(bottom: 20),
                                   child: SubjectCard(
                                     title: grupo.nombre,
-                                    qrGrupo: grupo.qrGrupo,
+
                                     code: grupo.grupo,
                                     color: const Color(0xFF2D0C3F),
                                     iconUrl: 'https://img.icons8.com/color/96/conference-call.png',
